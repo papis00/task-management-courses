@@ -1,16 +1,21 @@
-import { UserContext } from "./components/UserContext";
-import Menu from './components/Menu';
+import { useState } from "react";
+import { PanierContext } from "./components/PanierContext";
+import Produits from "./components/Produits";
+import Navbar from "./components/Navbar";
+import Panier from "./components/Panier";
 
 function App() { 
 
-
-  const utilisateur = "Papis";
-
+  const [panier, setPanier] = useState([]);
 
   return (
-    <UserContext.Provider value={utilisateur}>
-      <Menu />
-    </UserContext.Provider>
+    <PanierContext.Provider value={{ panier, setPanier }}>
+      <Navbar />
+      <Produits />
+      <Panier />
+
+    </PanierContext.Provider>
+     
   );
   
 }

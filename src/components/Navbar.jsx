@@ -1,12 +1,11 @@
-import React from 'react'
-import Menu from './Menu'
+import { useContext } from "react"
+import { PanierContext } from "./PanierContext"
 
 function Navbar() {
-  return (
-    <>
-      <Menu />
-    </>
-     )
+
+  const { panier } = useContext(PanierContext);
+
+  return <header>Ma boutique - Panier : {panier.length} </header>
 }
 
 export default Navbar
